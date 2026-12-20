@@ -105,10 +105,10 @@ def render_data_quality_page() -> None:
         with st.container(border=True):
             st.markdown(
                 """
-                <div style="font-size: 1rem; font-weight: 600; color: #F8FAFC; margin-bottom: 0.35rem;">
+                <div style="font-size: 1rem; font-weight: 600; color: #F3EFE6; margin-bottom: 0.35rem;">
                     Health Score Calculation Logic
                 </div>
-                <div style="font-size: 0.8rem; color: #94A3B8; margin-bottom: 0.8rem;">
+                <div style="font-size: 0.8rem; color: #B4AEA2; margin-bottom: 0.8rem;">
                     Scores begin at 100 and apply documented penalties across missing values, duplicates, imbalance, and outliers.
                 </div>
                 """,
@@ -117,16 +117,16 @@ def render_data_quality_page() -> None:
             if notes:
                 st.markdown("**Identified Deductions & Considerations:**")
                 for note in notes:
-                    st.markdown(f"<div style='font-size: 0.82rem; color: #CBD5E1; margin-bottom: 0.3rem;'>• {note}</div>", unsafe_allow_html=True)
+                    st.markdown(f"<div style='font-size: 0.82rem; color: #D4CFC5; margin-bottom: 0.3rem;'>• {note}</div>", unsafe_allow_html=True)
             else:
                 st.success("No significant data quality penalties detected.")
 
             st.markdown(
                 """
-                <div style="font-size: 0.85rem; font-weight: 600; color: #F8FAFC; margin-top: 1rem; margin-bottom: 0.35rem;">
+                <div style="font-size: 0.85rem; font-weight: 600; color: #F3EFE6; margin-top: 1rem; margin-bottom: 0.35rem;">
                     Pre-Training Recommendations:
                 </div>
-                <div style="font-size: 0.8rem; color: #94A3B8; line-height: 1.5;">
+                <div style="font-size: 0.8rem; color: #B4AEA2; line-height: 1.5;">
                     1. Use <code>class_weight='balanced'</code> or threshold tuning to handle the 22.1% default rate.<br/>
                     2. Retain duplicate check in pipeline.<br/>
                     3. Standardize skewed numerical features (bill_amt, pay_amt) prior to linear models.
@@ -139,7 +139,7 @@ def render_data_quality_page() -> None:
         with st.container(border=True):
             st.markdown(
                 """
-                <div style="font-size: 1rem; font-weight: 600; color: #F8FAFC; margin-bottom: 0.35rem;">
+                <div style="font-size: 1rem; font-weight: 600; color: #F3EFE6; margin-bottom: 0.35rem;">
                     Feature Data Types & Outlier Summary
                 </div>
                 """,

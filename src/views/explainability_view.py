@@ -95,7 +95,7 @@ def render_explainability_page() -> None:
         if not imp_df.empty:
             with st.container(border=True):
                 st.markdown(
-                    "<div style='font-size: 0.92rem; font-weight: 700; color: #E5E9F0; margin-bottom: 0.4rem;'>Ranked Feature Importance Table (Transformed Features)</div>",
+                    "<div style='font-size: 0.92rem; font-weight: 700; color: #F3EFE6; margin-bottom: 0.4rem;'>Ranked Feature Importance Table (Transformed Features)</div>",
                     unsafe_allow_html=True,
                 )
                 st.dataframe(
@@ -178,7 +178,7 @@ def render_explainability_page() -> None:
         with pf_col:
             with st.container(border=True):
                 st.markdown(
-                    "<div style='font-size: 0.9rem; font-weight: 700; color: #FB7185; margin-bottom: 0.45rem;'>Risk-Increasing Factors (Positive Contribution)</div>",
+                    "<div style='font-size: 0.9rem; font-weight: 700; color: #F2818D; margin-bottom: 0.45rem;'>Risk-Increasing Factors (Positive Contribution)</div>",
                     unsafe_allow_html=True,
                 )
                 pos_items = exp.get("positive_factors", [])

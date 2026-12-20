@@ -26,7 +26,7 @@ def render_settings_page() -> None:
         with st.container(border=True):
             st.markdown(
                 """
-                <div style="font-size: 1.05rem; font-weight: 600; color: #F8FAFC; margin-bottom: 0.5rem;">
+                <div style="font-size: 1.05rem; font-weight: 600; color: #F3EFE6; margin-bottom: 0.5rem;">
                     Active Dataset Configuration
                 </div>
                 """,
@@ -40,10 +40,10 @@ def render_settings_page() -> None:
             st.markdown("---")
             st.markdown(
                 """
-                <div style="font-size: 0.95rem; font-weight: 600; color: #F8FAFC; margin-bottom: 0.35rem;">
+                <div style="font-size: 0.95rem; font-weight: 600; color: #F3EFE6; margin-bottom: 0.35rem;">
                     Second Dataset Architecture (Statlog German Credit)
                 </div>
-                <div style="font-size: 0.8rem; color: #94A3B8;">
+                <div style="font-size: 0.8rem; color: #B4AEA2;">
                     The dataset loader is architected to allow secondary dataset support (e.g. Statlog German Credit, UCI ID 144) 
                     via distinct standalone preprocessing and training modules. Because features differ from credit cards, 
                     cross-dataset contamination is strictly isolated.
@@ -56,7 +56,7 @@ def render_settings_page() -> None:
         with st.container(border=True):
             st.markdown(
                 """
-                <div style="font-size: 1.05rem; font-weight: 600; color: #F8FAFC; margin-bottom: 0.5rem;">
+                <div style="font-size: 1.05rem; font-weight: 600; color: #F3EFE6; margin-bottom: 0.5rem;">
                     Model Governance & Responsible AI
                 </div>
                 """,
@@ -69,8 +69,8 @@ def render_settings_page() -> None:
             st.markdown(
                 """
                 <div style="background: rgba(245, 158, 11, 0.08); border: 1px solid rgba(245, 158, 11, 0.25); border-radius: 8px; padding: 0.75rem; margin-top: 0.75rem;">
-                    <strong style="color: #FBBF24; font-size: 0.82rem;">Responsible AI Disclaimer:</strong><br/>
-                    <span style="font-size: 0.78rem; color: #CBD5E1;">
+                    <strong style="color: #F0C267; font-size: 0.82rem;">Responsible AI Disclaimer:</strong><br/>
+                    <span style="font-size: 0.78rem; color: #D4CFC5;">
                     This application is an educational machine learning project. Predictions are estimates based on 
                     historical dataset patterns and should not be used as the sole basis for real financial, lending, 
                     or credit decisions.
@@ -83,7 +83,7 @@ def render_settings_page() -> None:
     with st.container(border=True):
         st.markdown(
             """
-            <div style="font-size: 1.05rem; font-weight: 600; color: #F8FAFC; margin-bottom: 0.5rem;">
+            <div style="font-size: 1.05rem; font-weight: 600; color: #F3EFE6; margin-bottom: 0.5rem;">
                 System & Environment Information
             </div>
             """,

@@ -72,7 +72,7 @@ def render_policy_simulator_page() -> None:
     with col_info:
         st.markdown(
             f"""
-            <div style="font-size: 0.85rem; color: #94A3B8; margin-top: 0.5rem; line-height: 1.5;">
+            <div style="font-size: 0.85rem; color: #B4AEA2; margin-top: 0.5rem; line-height: 1.5;">
                 • <strong>Lending Approval Rate:</strong> {approval_rate}% of applicants approved.<br/>
                 • <strong>Default Interception (Recall):</strong> {default_capture}% of actual defaulting clients flagged.<br/>
                 • <strong>False Alarm Rate (FP):</strong> {fp:,} good customers rejected unnecessarily.
@@ -113,13 +113,13 @@ def render_policy_simulator_page() -> None:
             fig_t = go.Figure()
             fig_t.add_trace(go.Scatter(x=grid, y=precisions, mode="lines", name="Precision", line=dict(color="#10B981", width=2.5)))
             fig_t.add_trace(go.Scatter(x=grid, y=recalls, mode="lines", name="Recall (Default Capture)", line=dict(color="#EF4444", width=2.5)))
-            fig_t.add_vline(x=threshold, line_dash="dash", line_color="#F8FAFC", annotation_text=f"Selected ({threshold:.2f})")
+            fig_t.add_vline(x=threshold, line_dash="dash", line_color="#F3EFE6", annotation_text=f"Selected ({threshold:.2f})")
 
             fig_t.update_layout(
-                title=dict(text="Precision vs. Recall Sensitivity Across Thresholds", font=dict(color="#F8FAFC", size=13)),
+                title=dict(text="Precision vs. Recall Sensitivity Across Thresholds", font=dict(color="#F3EFE6", size=13)),
                 paper_bgcolor="rgba(0,0,0,0)",
                 plot_bgcolor="rgba(0,0,0,0)",
-                font=dict(color="#94A3B8", size=11),
+                font=dict(color="#B4AEA2", size=11),
                 xaxis=dict(title="Classification Cutoff Threshold", gridcolor="rgba(148, 163, 184, 0.10)"),
                 yaxis=dict(title="Metric Value", range=[0, 1.05], gridcolor="rgba(148, 163, 184, 0.10)"),
                 legend=dict(orientation="h", y=1.12, x=0),

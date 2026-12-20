@@ -352,7 +352,7 @@ def build_contribution_waterfall_chart(
     else:
         vals = [float(c["impact"]) * (100.0 if space == "probability" else 1.0) for c in items]
 
-    colors = ["#F43F5E" if v > 0 else "#10B981" for v in vals]
+    colors = ["#B84A4A" if v > 0 else "#3C8065" for v in vals]
     text_labels = [f"{v:+.2f} pp" if space == "probability" else f"{v:+.3f}" for v in vals]
     axis_title = (
         "SHAP Contribution to Default Probability (percentage points)"
@@ -365,10 +365,10 @@ def build_contribution_waterfall_chart(
             x=vals,
             y=names,
             orientation="h",
-            marker=dict(color=colors, line=dict(color="#13161D", width=0.8)),
+            marker=dict(color=colors, line=dict(color="#FFFFFF", width=0.8)),
             text=text_labels,
             textposition="outside",
-            textfont=dict(color="#E5E9F0", size=11, family="JetBrains Mono, monospace"),
+            textfont=dict(color="#202B27", size=10.5, family="JetBrains Mono, monospace"),
             cliponaxis=False,
             hovertemplate="<b>%{y}</b><br>Contribution: %{text}<extra></extra>",
         )
@@ -376,33 +376,33 @@ def build_contribution_waterfall_chart(
 
     fig.update_layout(
         title=dict(
-            text=f"Local Driver Attribution  ·  P(Default) = {pred_pct:.1f}%",
-            font=dict(size=13, color="#E5E9F0", family="Plus Jakarta Sans, Inter, sans-serif"),
+            text=f"Feature Contribution Breakdown  ·  P(Default) = {pred_pct:.1f}%",
+            font=dict(size=13, color="#202B27", family="Inter, sans-serif"),
             x=0.01,
             y=0.97,
         ),
         paper_bgcolor="rgba(0,0,0,0)",
         plot_bgcolor="rgba(0,0,0,0)",
-        font=dict(color="#94A0B2", size=11, family="Plus Jakarta Sans, Inter, sans-serif"),
-        margin=dict(l=12, r=56, t=48, b=36),
+        font=dict(color="#77817B", size=11, family="Inter, sans-serif"),
+        margin=dict(l=12, r=58, t=46, b=38),
         height=height,
         xaxis=dict(
             title=axis_title,
             zeroline=True,
-            zerolinecolor="rgba(184, 193, 206, 0.45)",
-            zerolinewidth=1.2,
-            gridcolor="rgba(148, 160, 178, 0.12)",
+            zerolinecolor="#77817B",
+            zerolinewidth=1,
+            gridcolor="#E5EAE5",
         ),
-        yaxis=dict(gridcolor="rgba(148, 160, 178, 0.08)"),
+        yaxis=dict(gridcolor="rgba(0,0,0,0)"),
         annotations=[
             dict(
-                text=f"Method: {method}  ·  Red increases risk, Emerald reduces risk",
+                text=f"Method: {method}  ·  Red increases risk, Green reduces risk",
                 xref="paper",
                 yref="paper",
                 x=0.0,
                 y=-0.16,
                 showarrow=False,
-                font=dict(size=10, color="#6B778C"),
+                font=dict(size=10, color="#77817B"),
             )
         ],
     )

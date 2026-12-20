@@ -29,7 +29,7 @@ def render_reports_page() -> None:
         with st.container(border=True):
             st.markdown(
                 """
-                <div style="font-size: 1.05rem; font-weight: 600; color: #F8FAFC; margin-bottom: 0.5rem;">
+                <div style="font-size: 1.05rem; font-weight: 600; color: #F3EFE6; margin-bottom: 0.5rem;">
                     Export Executive Reports
                 </div>
                 """,
@@ -75,7 +75,7 @@ def render_reports_page() -> None:
         with st.container(border=True):
             st.markdown(
                 """
-                <div style="font-size: 1.05rem; font-weight: 600; color: #F8FAFC; margin-bottom: 0.5rem;">
+                <div style="font-size: 1.05rem; font-weight: 600; color: #F3EFE6; margin-bottom: 0.5rem;">
                     Report Preview
                 </div>
                 """,

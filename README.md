@@ -1,146 +1,60 @@
-# CredSight AI — Credit Scoring & Risk Analysis Dashboard
+# CredSight AI
 
-An end-to-end Machine Learning credit risk intelligence platform trained on the **UCI Default of Credit Card Clients Dataset (ID: 350, 30,000 observations)**. CredSight AI features leak-free scikit-learn preprocessing, financial feature engineering, balanced multi-classifier benchmarking, interactive real-time applicant underwriting simulation, batch scoring, and automated PDF/Markdown reporting.
-
----
-
-## 1. Project Overview & Problem Statement
-
-Financial institutions and credit card issuers require reliable, interpretable default probability assessments to balance risk exposure against lending approval volumes.
-
-**Challenge**:
-In credit default data, defaults typically represent a minority of accounts (~22.1% in the UCI dataset). Evaluating models purely by raw accuracy produces misleading conclusions (a naive model predicting 0 default achieves 77.9% accuracy but fails completely at risk mitigation).
-
-**Solution**:
-CredSight AI incorporates stratified zero-leakage pipelines, balanced class weighting, and evaluation centered on **ROC-AUC**, **PR-AUC**, and **F1-Score**, alongside financial feature engineering and Responsible AI demographic audits.
+A clean, minimal, light-fintech credit scoring and risk prediction application built on the **UCI Default of Credit Card Clients Dataset (ID: 350, 30,000 records)**.
 
 ---
 
-## 2. Dataset Source & Citation
+## 1. Navigation & Pages
 
-- **Dataset**: Default of Credit Card Clients
-- **Source**: [UCI Machine Learning Repository (Dataset ID: 350)](https://archive.ics.uci.edu/dataset/350/default+of+credit+card+clients)
-- **Observations**: 30,000 accounts
-- **Features**: 23 explanatory features + 1 binary target (`default payment next month`)
-  - **Credit Limit & Demographics**: `limit_bal`, `sex`, `education`, `marriage`, `age`
-  - **Repayment Status History (Apr–Sep)**: `pay_1` (September) through `pay_6` (April)
-  - **Billed Statement Amounts (Apr–Sep)**: `bill_amt1` through `bill_amt6`
-  - **Previous Payments Made (Apr–Sep)**: `pay_amt1` through `pay_amt6`
-- **Class Distribution**: 23,364 Non-Defaults (77.88%) vs. 6,636 Defaults (22.12%)
+All navigation lives exclusively in the fixed left sidebar (`#172B26`):
+
+- **Overview** — Welcome summary, total dataset records, model accuracy, non-default/default counts, credit risk distribution donut, and system snapshot.
+- **Credit Assessment** — Aligned 23-feature underwriting form (`limit_bal`, demographics, 6-month payment history, 6-month outstanding bills & previous payments), prominent **Predict Credit Risk** button, risk category badge, probability/score metrics, supporting indicators, and SHAP/linear feature contribution chart.
+- **Model Performance** — Champion summary cards, full metrics table (`Accuracy`, `Precision`, `Recall`, `F1-Score`, `ROC-AUC`, `PR-AUC`), model metric comparison chart, confusion matrix selector, and ROC curve overlay.
+- **Dataset Explorer** — Dataset metadata, record/column counts, missing value audit, duplicate row count, filterable CSV preview, and basic descriptive statistics.
+- **About** — Project introduction, objectives, technologies used, algorithms implemented, end-to-end workflow, and responsible AI disclaimer.
 
 ---
 
-## 3. Financial Feature Engineering
+## 2. Design Palette
 
-Features derived directly from the observation history without inventing unrecorded attributes:
-1. `avg_bill_amt`: 6-month mean statement balance.
-2. `max_bill_amt`: Peak statement balance incurred over the observation window.
-3. `avg_pay_amt`: 6-month mean payment volume.
-4. `total_pay_amt`: Cumulative previous payments made across 6 months.
-5. `total_bill_amt`: Cumulative billed charges across 6 months.
-6. `pay_to_bill_ratio`: Ratio of total payments to billed charges (liquidity/repayment factor).
-7. `months_delayed`: Count of months with delinquency (`status > 0`).
-8. `max_delay`: Worst delinquency tier over 6 months.
-9. `avg_delay`: Average repayment delay status across the 6-month timeline.
-10. `credit_util_proxy`: Latest bill amount (`bill_amt1`) relative to the assigned credit limit (`limit_bal`).
-
----
-
-## 4. Machine Learning Model Comparison
-
-All models trained on an 80/20 stratified split (24,000 train / 6,000 test) with 3-fold Stratified Cross-Validation:
-
-| Model | Accuracy | Precision | Recall | F1-Score | ROC-AUC | PR-AUC | Status |
-| :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
-| **Gradient Boosting** | **0.819** | **0.672** | **0.369** | **0.477** | **0.784** | **0.551** | **Champion** |
-| **Random Forest** | 0.771 | 0.485 | 0.604 | 0.538 | 0.779 | 0.536 | Evaluated |
-| **Decision Tree** | 0.749 | 0.453 | 0.645 | 0.532 | 0.773 | 0.499 | Evaluated |
-| **Logistic Regression** | 0.690 | 0.389 | 0.732 | 0.509 | 0.746 | 0.475 | Baseline |
+| Role | Color |
+| :--- | :--- |
+| Main background | `#F5F6F2` |
+| Sidebar | `#172B26` |
+| Primary accent | `#3C8065` |
+| Secondary accent | `#A7C4AE` |
+| Cards | `#FFFFFF` |
+| Main text | `#202B27` |
+| Secondary text | `#77817B` |
+| Borders | `#E5EAE5` |
 
 ---
 
-## 5. Project Architecture
+## 3. Dataset & Models
 
-```text
-CodeAlpha_CreditScoringModel/
-│
-├── dataset/
-│   ├── raw/                            # Raw archives
-│   ├── processed/                      # Cleaned UCI dataset CSV
-│   └── dataset_metadata.json           # Cached summary statistics
-│
-├── models/
-│   ├── best_credit_risk_model.pkl      # Serialized Champion Pipeline
-│   ├── gradient_boosting.pkl           # Saved Gradient Boosting artifact
-│   ├── random_forest.pkl               # Saved Random Forest artifact
-│   ├── decision_tree.pkl               # Saved Decision Tree artifact
-│   ├── logistic_regression.pkl         # Saved Logistic Regression artifact
-│   └── model_metrics.json              # Evaluation curves, matrices & CIs
-│
-├── src/
-│   ├── data_loader.py                  # ucimlrepo & HTTP fallback acquisition
-│   ├── feature_engineering.py          # Domain financial ratios transformer
-│   ├── preprocessing.py                # Zero-leakage ColumnTransformer pipeline
-│   ├── train.py                        # Training & cross-validation engine
-│   ├── predict.py                      # Probability-to-score & underwriting inference
-│   ├── report_generator.py             # PDF (ReportLab) & Markdown generator
-│   ├── icons.py                        # Centralized Lucide SVG icon system
-│   ├── styles.py                       # Modern fintech dark theme CSS
-│   ├── charts.py                       # Plotly visualization components
-│   │
-│   └── views/
-│       ├── overview.py                 # Real dataset portfolio snapshot & KPIs
-│       ├── dataset_explorer.py         # Filtering, profiling & data dictionary
-│       ├── prediction.py               # Underwriting simulator & batch scoring
-│       ├── model_performance.py        # ROC/PR curves, confusion matrices & AUC
-│       ├── model_management.py         # Training controls & fairness toggle
-│       ├── reports.py                  # Formal PDF, Markdown & CSV exports
-│       └── settings.py                 # Architecture, UCI ID 144 notes & Responsible AI
-│
-├── tests/
-│   └── test_pipeline.py                # Unit & integration test suite
-│
-├── app.py                              # Main Streamlit dashboard entrypoint
-├── train_model.py                      # Standalone CLI training script
-├── requirements.txt                    # Project dependencies
-└── README.md                           # Documentation
-```
+All metrics load directly from `dataset/` and `models/model_metrics.json` (80/20 stratified split: 24,000 train / 6,000 test, 3-fold Stratified CV):
+
+| Model | Accuracy | Precision | Recall | F1-Score | ROC-AUC | PR-AUC |
+| :--- | :---: | :---: | :---: | :---: | :---: | :---: |
+| **Gradient Boosting** *(Champion)* | `0.8203` | `0.6698` | `0.3700` | `0.4767` | `0.7839` | `0.5605` |
+| **Random Forest** | `0.7680` | `0.4807` | `0.6104` | `0.5378` | `0.7787` | `0.5558` |
+| **Decision Tree** | `0.7572` | `0.4636` | `0.6247` | `0.5323` | `0.7725` | `0.5282` |
+| **Logistic Regression** | `0.7427` | `0.4402` | `0.6021` | `0.5086` | `0.7463` | `0.4980` |
 
 ---
 
-## 6. Installation & Execution (Windows)
+## 4. How to Run (Windows)
 
-### 1. Activate Environment
 ```powershell
 cd C:\Users\HRITHIK\.gemini\antigravity\scratch\CodeAlpha_CreditScoringModel
 .\.venv\Scripts\Activate.ps1
-```
-
-### 2. Install Dependencies
-```powershell
-pip install -r requirements.txt
-```
-
-### 3. Run Standalone Training
-```powershell
-python train_model.py
-```
-
-### 4. Launch Streamlit Application
-```powershell
 streamlit run app.py
 ```
+
 Open `http://localhost:8501` in your browser.
 
-### 5. Run Automated Tests
+### Run Tests
 ```powershell
 python -m unittest discover -s tests -v
 ```
-
----
-
-## 7. Responsible AI & Governance
-
-- **Fairness Option**: The Model Management view provides a toggle to exclude demographic variables (`sex`, `education`, `marriage`, `age`) to evaluate performance trade-offs without demographic reliance.
-- **Underwriting Disclaimer**:
-  > *This application is an educational and analytical machine learning project. Predictions are empirical estimates based on historical statistical patterns in the UCI dataset and should not be used as the sole basis for real financial, lending, or credit decisions.*

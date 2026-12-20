@@ -71,7 +71,7 @@ def render_model_monitoring_page() -> None:
         with st.container(border=True):
             st.markdown(
                 """
-                <div style="font-size: 0.95rem; font-weight: 600; color: #F8FAFC; margin-bottom: 0.35rem;">
+                <div style="font-size: 0.95rem; font-weight: 600; color: #F3EFE6; margin-bottom: 0.35rem;">
                     Baseline Dataset Reference
                 </div>
                 """,
@@ -86,7 +86,7 @@ def render_model_monitoring_page() -> None:
         with st.container(border=True):
             st.markdown(
                 """
-                <div style="font-size: 0.95rem; font-weight: 600; color: #F8FAFC; margin-bottom: 0.35rem;">
+                <div style="font-size: 0.95rem; font-weight: 600; color: #F3EFE6; margin-bottom: 0.35rem;">
                     Production Batch Evaluation
                 </div>
                 """,
@@ -142,7 +142,7 @@ def render_model_monitoring_page() -> None:
     with st.container(border=True):
         st.markdown(
             """
-            <div style="font-size: 1rem; font-weight: 600; color: #F8FAFC; margin-bottom: 0.5rem;">
+            <div style="font-size: 1rem; font-weight: 600; color: #F3EFE6; margin-bottom: 0.5rem;">
                 Feature-Level Distribution Stability Summary
             </div>
             """,

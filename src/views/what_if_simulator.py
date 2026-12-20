@@ -94,10 +94,10 @@ def render_what_if_simulator_page() -> None:
         with st.container(border=True):
             st.markdown(
                 """
-                <div style="font-size: 1rem; font-weight: 600; color: #F8FAFC; margin-bottom: 0.2rem;">
+                <div style="font-size: 1rem; font-weight: 600; color: #F3EFE6; margin-bottom: 0.2rem;">
                     Hypothetical Scenario Adjustments
                 </div>
-                <div style="font-size: 0.8rem; color: #94A3B8; margin-bottom: 0.85rem;">
+                <div style="font-size: 0.8rem; color: #B4AEA2; margin-bottom: 0.85rem;">
                     Tweak variables below to see real-time impact on default risk.
                 </div>
                 """,
@@ -153,7 +153,7 @@ def render_what_if_simulator_page() -> None:
         with st.container(border=True):
             st.markdown(
                 """
-                <div style="font-size: 1rem; font-weight: 600; color: #F8FAFC; margin-bottom: 0.5rem;">
+                <div style="font-size: 1rem; font-weight: 600; color: #F3EFE6; margin-bottom: 0.5rem;">
                     Baseline vs. Simulated Outcome
                 </div>
                 """,

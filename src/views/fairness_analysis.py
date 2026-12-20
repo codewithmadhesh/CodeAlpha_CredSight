@@ -102,8 +102,8 @@ def render_fairness_analysis_page() -> None:
     with col_note:
         st.markdown(
             """
-            <div style="font-size: 0.8rem; color: #94A3B8; margin-top: 0.35rem; line-height: 1.5;">
-                <strong style="color: #FBBF24;">Important Fairness Note:</strong><br/>
+            <div style="font-size: 0.8rem; color: #B4AEA2; margin-top: 0.35rem; line-height: 1.5;">
+                <strong style="color: #F0C267;">Important Fairness Note:</strong><br/>
                 Disparities in group false-positive or false-negative rates reflect historical credit patterns in the dataset. 
                 Similar performance metrics across groups do <em>not</em> prove absence of systemic bias.
             </div>
@@ -116,7 +116,7 @@ def render_fairness_analysis_page() -> None:
     with st.container(border=True):
         st.markdown(
             """
-            <div style="font-size: 1rem; font-weight: 600; color: #F8FAFC; margin-bottom: 0.5rem;">
+            <div style="font-size: 1rem; font-weight: 600; color: #F3EFE6; margin-bottom: 0.5rem;">
                 Subgroup Error & Disparity Audit Table
             </div>
             """,

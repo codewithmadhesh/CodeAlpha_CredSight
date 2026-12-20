@@ -38,10 +38,10 @@ def render_model_management_page() -> None:
         with st.container(border=True):
             st.markdown(
                 """
-                <div style="font-size: 1.05rem; font-weight: 600; color: #F8FAFC; margin-bottom: 0.2rem;">
+                <div style="font-size: 1.05rem; font-weight: 600; color: #F3EFE6; margin-bottom: 0.2rem;">
                     Training Execution Controls
                 </div>
-                <div style="font-size: 0.8rem; color: #94A3B8; margin-bottom: 0.85rem;">
+                <div style="font-size: 0.8rem; color: #B4AEA2; margin-bottom: 0.85rem;">
                     Trains Logistic Regression, Decision Tree, Random Forest, and Gradient Boosting on the UCI dataset.
                 </div>
                 """,
@@ -87,7 +87,7 @@ def render_model_management_page() -> None:
         with st.container(border=True):
             st.markdown(
                 """
-                <div style="font-size: 1.05rem; font-weight: 600; color: #F8FAFC; margin-bottom: 0.2rem;">
+                <div style="font-size: 1.05rem; font-weight: 600; color: #F3EFE6; margin-bottom: 0.2rem;">
                     Persisted Model Status
                 </div>
                 """,
@@ -98,7 +98,7 @@ def render_model_management_page() -> None:
                 champ = artifacts["champion_model"]
                 st.markdown(
                     f"""
-                    <div style="font-size: 0.85rem; line-height: 1.6; color: #94A3B8;">
+                    <div style="font-size: 0.85rem; line-height: 1.6; color: #B4AEA2;">
                         • <strong>Champion Model:</strong> <span style="color: #10B981; font-weight: 600;">{champ}</span><br/>
                         • <strong>Model Artifact:</strong> <code>models/best_credit_risk_model.pkl</code><br/>
                         • <strong>Last Trained:</strong> {artifacts.get('timestamp', 'Recent')}<br/>
@@ -129,7 +129,7 @@ def render_model_management_page() -> None:
     with st.container(border=True):
         st.markdown(
             """
-            <div style="font-size: 1.05rem; font-weight: 600; color: #F8FAFC; margin-bottom: 0.5rem;">
+            <div style="font-size: 1.05rem; font-weight: 600; color: #F3EFE6; margin-bottom: 0.5rem;">
                 Trained Pipeline Registry (models/)
             </div>
             """,
